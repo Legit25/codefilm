@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arun — Photo & Video Compiled to Live Code</title>
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <!-- Subtle ambient film-glow background -->
+  <div class="ambient" aria-hidden="true">
+    <div class="glow glow-warm"></div>
+    <div class="glow glow-cool"></div>
+    <div class="grain-layer"></div>
+  </div>
+
+  <!-- Minimal Floating Navigation -->
+  <header class="nav">
+    <a href="#top" class="brand">
+      <span class="brand-dot"></span>
+      <span>arun</span>
+      <span class="brand-slash">/</span>
+      <span class="brand-sub">codefilm</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#studio" class="nav-link">Studio</a>
+      <a href="mailto:contact@arun.qzz.io" class="nav-link">contact@arun.qzz.io</a>
+      <a id="nav-insta" href="#contact" class="nav-icon" title="Instagram" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+          <circle cx="12" cy="12" r="4.2"></circle>
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+        </svg>
+      </a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ── HERO: Minimal 35mm Filmstrip Before / After Showcase ───────── -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">35MM ANALOG &nbsp;·&nbsp; PHOTO &amp; VIDEO TO LIVE CODE</p>
+        <h1 class="headline">Memories, compiled.</h1>
+        <p class="subcopy">Every frame translated into living, breathing code — raw and compiled.</p>
+      </div>
+
+      <!-- Two Individual 35mm Filmstrip Photos (Clean Before & After — Zero Slider/Divider) -->
+      <div class="hero-stage">
+        <div class="diptych">
+          <figure class="film-frame film-card">
+            <div class="film-rail film-rail-top">
+              <span class="film-mark">ARUN · 35MM</span>
+              <div class="sprockets"></div>
+              <span class="film-mark">01</span>
+            </div>
+            <div class="film-aperture">
+              <img src="assets/before.jpg" alt="Enhanced original photograph" class="ba-img" draggable="false" />
+              <div class="film-texture-overlay tex-photo" aria-hidden="true"></div>
+            </div>
+            <div class="film-rail film-rail-bottom">
+              <span class="film-mark">BEFORE · ORIGINAL</span>
+              <div class="sprockets"></div>
+              <span class="film-mark">3:4</span>
+            </div>
+          </figure>
+
+          <figure class="film-frame film-card">
+            <div class="film-rail film-rail-top">
+              <span class="film-mark">CODEFILM · 35MM</span>
+              <div class="sprockets"></div>
+              <span class="film-mark">02</span>
+            </div>
+            <div class="film-aperture">
+              <img src="assets/after.jpg" alt="Compiled live code portrait" class="ba-img" draggable="false" />
+              <div class="film-texture-overlay tex-code" aria-hidden="true"></div>
+            </div>
+            <div class="film-rail film-rail-bottom">
+              <span class="film-mark">AFTER · LIVE CODE</span>
+              <div class="sprockets"></div>
+              <span class="film-mark">HD</span>
+            </div>
+          </figure>
+        </div>
+
+        <a href="#studio" class="hero-cta">Open Live Studio ↓</a>
+      </div>
+    </section>
+
+    <!-- ── STUDIO: Upload Any Photo or Video -> Live 35mm Code Frame ─── -->
+    <section id="studio" class="studio">
+      <div class="studio-head">
+        <p class="eyebrow">INTERACTIVE STUDIO</p>
+        <h2 class="section-title">Compile your own frame.</h2>
+        <p class="section-sub">Drop any photo or video onto the 35mm frame. Real variables and expressions run live to recreate every detail.</p>
+      </div>
+
+      <!-- Studio Filmstrip Canvas -->
+      <div class="studio-frame-wrap">
+        <div class="film-frame film-studio" id="studio-drop-zone">
+          <div class="film-rail film-rail-top">
+            <span class="film-mark" id="studio-rail-left">LIVE · READY</span>
+            <div class="sprockets"></div>
+            <span class="film-mark" id="studio-rail-right">PHOTO</span>
+          </div>
+
+          <div class="film-aperture studio-aperture">
+            <canvas id="studio-canvas"></canvas>
+            <!-- Hold-to-peek Original Overlay -->
+            <div id="studio-orig-layer" class="studio-orig-layer hidden">
+              <img id="studio-orig-img" alt="Original photo" class="hidden" />
+              <video id="studio-orig-video" muted loop playsinline class="hidden"></video>
+              <span class="frame-tag left">ORIGINAL</span>
+            </div>
+            <div class="film-texture-overlay soft" aria-hidden="true"></div>
+
+            <!-- Drag hint overlay -->
+            <div id="drop-hint" class="drop-hint hidden">
+              <span>Drop Photo or Video to Compile</span>
+            </div>
+          </div>
+
+          <div class="film-rail film-rail-bottom">
+            <span class="film-mark" id="studio-grid-label">CONSOLAS · LIVE</span>
+            <div class="sprockets"></div>
+            <span class="film-mark" id="studio-fps">60 FPS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Minimal Floating Control Bar -->
+      <div class="studio-controls">
+        <div class="ctrl-row">
+          <label class="pill pill-primary" for="media-input">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <span>Upload Photo / Video</span>
+            <input id="media-input" type="file" accept="image/*,video/*" hidden />
+          </label>
+
+          <div class="mode-pills" role="group" aria-label="Render style">
+            <button class="m-pill active" data-mode="color" type="button">Color</button>
+            <button class="m-pill" data-mode="mono" type="button">CMD White</button>
+            <button class="m-pill" data-mode="dog" type="button">Lines</button>
+            <select id="sel-more-mode" class="m-select" aria-label="More filters" title="More filters">
+              <option value="">More…</option>
+              <option value="blend">Film Blend</option>
+              <option value="hybrid">Hybrid Gaps</option>
+              <option value="atkinson">Atkinson 1-Bit</option>
+              <option value="ascii">Telnet ASCII</option>
+              <option value="dots">Halftone Dots</option>
+            </select>
+          </div>
+
+          <select id="sel-tint" class="mini-select" aria-label="Color tint" title="Terminal tint">
+            <option value="none">Default Tint</option>
+            <option value="green">CRT Green</option>
+            <option value="amber">Retro Amber</option>
+          </select>
+
+          <button id="btn-peek" class="pill" type="button" title="Toggle original photo/video">Original</button>
+          <button id="btn-play" class="pill" type="button" title="Play / Pause live code">Pause</button>
+          <button id="btn-save-png" class="pill" type="button">Save PNG</button>
+          <button id="btn-record" class="pill pill-accent" type="button">Record Video</button>
+        </div>
+
+        <div class="ctrl-row ctrl-sliders">
+          <label class="sl-item">
+            <span>Detail</span>
+            <input id="sl-size" type="range" min="7" max="15" step="1" value="8" />
+          </label>
+          <label class="sl-item">
+            <span>Contrast</span>
+            <input id="sl-contrast" type="range" min="80" max="200" step="5" value="118" />
+          </label>
+          <label class="sl-item">
+            <span>Glow</span>
+            <input id="sl-glow" type="range" min="0" max="100" step="5" value="52" />
+          </label>
+          <label class="sl-item">
+            <span>Speed</span>
+            <input id="sl-speed" type="range" min="0" max="3" step="0.2" value="0.8" />
+          </label>
+          <label class="sl-item">
+            <span>Film Grain</span>
+            <input id="sl-film" type="range" min="0" max="100" step="5" value="18" />
+          </label>
+          <label class="chk-pill">
+            <input id="chk-invert" type="checkbox" />
+            <span>Invert</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Hidden processing video -->
+      <video id="proc-video" muted loop playsinline crossOrigin="anonymous" class="sr-only"></video>
+    </section>
+
+    <!-- ── MINIMAL CONTACT FOOTER ─────────────────────────────────────── -->
+    <footer id="contact" class="footer">
+      <p class="eyebrow">GET IN TOUCH</p>
+      <div class="contact-links">
+        <a href="mailto:contact@arun.qzz.io" class="contact-mail" id="mail-link">contact@arun.qzz.io</a>
+        <button type="button" class="copy-btn" id="btn-copy-mail" title="Copy email address">Copy</button>
+      </div>
+
+      <div class="social-row">
+        <a id="footer-insta" href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="insta-pill">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <circle cx="12" cy="12" r="4.2"></circle>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+          </svg>
+          <span id="insta-label">Instagram</span>
+        </a>
+      </div>
+
+      <p class="copyright">© 2026 Arun &nbsp;·&nbsp; Built in 35mm &amp; Live Code</p>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=3"></script>
+</body>
+</html>
